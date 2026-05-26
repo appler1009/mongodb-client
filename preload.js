@@ -8,13 +8,14 @@ contextBridge.exposeInMainWorld('electronAPI', {
   deleteConnection: (id) => ipcRenderer.invoke('connections:deleteConnection', id),
 
   // MongoDB Connection
-  connectToMongo: (connectionId) => ipcRenderer.invoke('mongo:connect', connectionId),
+  connectToMongo: (connectionId, attemptId) => ipcRenderer.invoke('mongo:connect', connectionId, attemptId),
   disconnectFromMongo: () => ipcRenderer.invoke('mongo:disconnect'),
   cancelConnectionAttempt: (attemptId) => ipcRenderer.invoke('mongo:cancelConnection', attemptId),
 
   // Database Browse
   getDatabaseCollections: () => ipcRenderer.invoke('database:getCollections'),
   getCollectionDocuments: (collectionName, limit, skip, params) => ipcRenderer.invoke('database:getDocuments', collectionName, limit, skip, params),
+  cancelQuery: (queryId) => ipcRenderer.invoke('database:cancelQuery', queryId),
   exportCollectionDocuments: (collectionName, params) => ipcRenderer.invoke('database:exportDocuments', collectionName, params),
   getCollectionDocumentCount: (collectionName) => ipcRenderer.invoke('database:getDocumentCount', collectionName),
 

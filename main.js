@@ -489,6 +489,15 @@ ipcMain.handle('database:getDocuments', async (event, collectionName, limit, ski
   }
 });
 
+ipcMain.handle('database:cancelQuery', async (event, queryId) => {
+  try {
+    return await backend.cancelQuery(queryId);
+  } catch (error) {
+    logger.error({ error: error.message, stack: error.stack, queryId }, 'IPC error (database:cancelQuery)');
+    throw error;
+  }
+});
+
 ipcMain.handle('database:exportDocuments', async (event, collectionName, params) => {
   try {
     return await backend.exportCollectionDocuments(collectionName, params);
